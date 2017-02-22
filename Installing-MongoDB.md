@@ -121,6 +121,21 @@ var insertDocuments = function(db, collection, callback) {
 }
 ```
 
+At this point, you can run `ls -la` to view all files in the directory. You should see something like:
+
+```
+#### Project Setup
+
+```
+vagrant@scotchbox:/var/www/mongoapp$ ls -la
+total 8
+drwxrwxrwx 1 vagrant vagrant  170 Feb 22 16:39 .
+drwxrwxrwx 1 vagrant vagrant  306 Feb 22 15:35 ..
+-rw-rw-rw- 1 vagrant vagrant 1207 Feb 22 16:10 app.js
+drwxrwxrwx 1 vagrant vagrant  442 Feb 22 15:37 node_modules
+-rw-rw-rw- 1 vagrant vagrant  252 Feb 22 15:37 package.json
+```
+
 ## Running our App
 
 ```
