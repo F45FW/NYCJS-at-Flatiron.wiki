@@ -20,7 +20,7 @@ cd /var/www
 
 # clone repo into "mongoapp" directory
 
-# vagrant is very picky permissions. Let's chmod 777 the directory for quick setup - 
+# vagrant is very picky with permissions. Let's chmod 777 the directory for quick setup - 
 sudo mkdir mongoapp
 sudo chmod -R 777 mongoapp  
 
