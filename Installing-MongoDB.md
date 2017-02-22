@@ -4,27 +4,29 @@ We are going to "cheat" a little bit and use the mighty ScotchBox Vagrant box.
 
 - Install [virtualbox](https://www.virtualbox.org/wiki/Downloads)
 - Install [vagrant](https://www.vagrantup.com/docs/installation/)
-- Install [Scotch Box](https://box.scotch.io/)
+- Install [Scotch Box](https://box.scotch.io/) using the directions below
 
 ### Vagrant + Virtual + ScotchBox = ~5 Min. Setup
 
-- Virtualbox is a provider to handle containers
-- Vagrant is a container that allows us to bring up/down local *boxes* effortlessly
-- ScotchBox is a popular vagrant box that already has `npm`, `node`, `mongodb`, and plenty of other goodies preloaded!
+- Vagrant is a container that allows us to *containerize* our local setup
+- Virtualbox is a provider that handles virtual containers like vagrant
+- ScotchBox is a popular vagrant setup that already has `npm`, `node`, and `mongodb` installed!
 
 ### Install Scotchbox
 
 ```
-# Go to some directory where we can install a new vagrant box
+# Go to a directory where we can install a new vagrant box
 cd /var/www
 
 # clone repo into "mongoapp" directory
+
+# vagrant is very picky permissions. Let's chmod 777 the directory for quick setup - 
 sudo mkdir mongoapp
-sudo chmod -R 777 mongoapp  # changing permissions so vagrant plays nicely (don't do this on production)
+sudo chmod -R 777 mongoapp  
+
 git clone https://github.com/scotch-io/scotch-box.git mongoapp
 
 cd mongoapp
-
 vagrant up
 ```
 
@@ -40,23 +42,20 @@ vagrant up
 vagrant ssh
 
 # Once inside vagrant:
-cd /var/www
-mkdir mongoapp
-cd mongoapp
+mkdir /var/www/mongoapp
+cd /var/www/mongoapp
 
-# quick check: are we in the right directory?
-# run `pwd` and make sure it returns /var/www/mongoapp
-pwd
-
-# Initialize a new project
-# step through all steps (no need to change the defaults)
+# Initialize new project
 npm init
 
-# edit package.json and add the mongodb dependency:
+# add mongodb dependency to package.json
 vim package.json
 ```
 
 ### package.json
+
+The final package.json should look like this (notice how you'll need to add the dependency)
+
 ```javascript
 {
   "name": "mongoapp",
@@ -79,13 +78,14 @@ Finally install all the npm modules
 npm install
 ```
 
-## Create Simple App to Insert Documents
+## Simple App to Insert Mongo Documents
 
 We will create a simple app to insert a few mongo documents.
 
 Inside `/var/www/mongoapp` create a new file `app.js`:
 
 ```
+cd /var/www/mongoapp
 vim app.js
 ```
 
@@ -169,9 +169,9 @@ Connected correctly to server
 Inserted 2 documents into the document collection
 ```
 
-## Last Step: View Inserted Documents in Mongo Shell
+## Final Frontier: View Documents in Mongo Shell
 
-Scotchbox comes preloaded with the mongo console installed. We can jump straight into it:
+Scotchbox comes preloaded with the mongo console installed.
 
 #### Enter the mongo console:
 ```
@@ -195,8 +195,6 @@ db.flatiron.find();
 
 // View document count
 db.flatiron.count();
-
-// Finally lets DELETE all the documents
-db.flatiron.remove({});
-db.flatiron.count(); // should now return 0
 ```
+
+### Next Steps? --> Build something awesome.
