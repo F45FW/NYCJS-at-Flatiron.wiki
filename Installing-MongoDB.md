@@ -135,6 +135,31 @@ Connected correctly to server
 Inserted 2 documents into the document collection
 ```
 
-## View Mongo Documents via Console
+## Last Step: View Inserted Documents in Mongo Shell
 
-We successfully 
+Scotchbox comes preloaded with the mongo console installed. We can jump straight into it:
+
+```
+mongo
+
+// Inside MongoDB Shell (there may be a few warnings on start up - that is OK)
+
+// Show databases - we should see: (local, meetup, scotchbox)
+show dbs;
+
+// Let's enter into "meetup" database
+use meetup;
+
+// Show collections - we should see: (flatiron, system.indexes)
+show collections;
+
+// Lets view our documents
+db.flatiron.find();
+
+// View document count
+db.flatiron.count();
+
+// Finally lets DELETE all the documents
+db.flatiron.remove({});
+db.flatiron.count(); // should now return 0
+```
