@@ -1,6 +1,6 @@
 ## Installing MongoDB Locally
 
-We are going to "cheat" a little bit and use the ScotchBox.
+We are going to "cheat" a little bit and use the mighty ScotchBox Vagrant box.
 
 - Install [virtualbox](https://www.virtualbox.org/wiki/Downloads)
 - Install [vagrant](https://www.vagrantup.com/docs/installation/)
@@ -8,9 +8,9 @@ We are going to "cheat" a little bit and use the ScotchBox.
 
 ### Vagrant + Virtual + ScotchBox = ~5 Min. Setup
 
-- Virtualbox is a provider to handle container (think Docker)
-- Vagrant is a container that allows us to bring up/down local instances quickly
-- ScotchBox is a popular vagrant box that already has `npm`, `node`, `mongodb`, and plenty of other goodies preloaded! Why spend time doing set up when you could be hacking away instead! 
+- Virtualbox is a provider to handle containers
+- Vagrant is a container that allows us to bring up/down local *boxes* effortlessly
+- ScotchBox is a popular vagrant box that already has `npm`, `node`, `mongodb`, and plenty of other goodies preloaded!
 
 ### Install Scotchbox
 
