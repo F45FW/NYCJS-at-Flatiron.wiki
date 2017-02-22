@@ -1,12 +1,25 @@
 ## Installing MongoDB
 
-We are going to "cheat" a little bit.
+We are going to "cheat" a little bit and use the ScotchBox. We should be fully up and running within 5 minutes.
 
-- Install vagrant
-- Install virtualbox
-- Install ScotchBox
+- Install [vagrant](https://www.vagrantup.com/docs/installation/)
+- Install [virtualbox](https://www.virtualbox.org/wiki/Downloads)
+- Install [Scotch Box](https://box.scotch.io/)
 
+### Install Scotchbox
 
+```
+# Go to some directory where we can install a new vagrant box
+cd /var/www
+
+# clone repo into "mongoapp" directory
+mkdir mongoapp
+git clone https://github.com/scotch-io/scotch-box.git mongoapp
+
+cd mongoapp
+
+vagrant up
+```
 
 ## Setup a New Node Project
 
