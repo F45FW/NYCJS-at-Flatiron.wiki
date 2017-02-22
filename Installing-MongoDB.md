@@ -27,8 +27,9 @@ var url = 'mongodb://localhost:27017/' + db;
 MongoClient.connect(url, function(err, db) {
   assert.equal(null, err);
   console.log("Connected correctly to server");
- 
-  insertDocuments(db, 'flatiron', function() {
+
+  var collection = 'flatiron';
+  insertDocuments(db, collection, function() {
     db.close();
   });
 });
@@ -38,14 +39,27 @@ var insertDocuments = function(db, collection, callback) {
 
   // Insert some documents 
   collection.insertMany([
-    {a : 1},
-    {a : 2},
-    {a : 3}
+    {
+      "name" : "NoSQL Meetup",
+      "date" : new Date('2017-02-22 18:30'),
+      "presentations" : ['Redis', 'MongoDB', 'Neo4j Talk'],
+      "attendees" : 77
+    },
+    {
+      "artist" : "Calvin Harris",
+      "album" : "Motion",
+      "song" : "Summer",
+      "year" : 2014,
+      "length" : {
+        "friendly" : "3:43",
+        "seconds" : 223
+      }
+    }
   ], function(err, result) {
     assert.equal(err, null);
-    assert.equal(3, result.result.n);
-    assert.equal(3, result.ops.length);
-    console.log("Inserted 3 documents into the document collection");
+    assert.equal(2, result.result.n);
+    assert.equal(2, result.ops.length);
+    console.log("Inserted 2 documents into the document collection");
     callback(result);
   });
 }
