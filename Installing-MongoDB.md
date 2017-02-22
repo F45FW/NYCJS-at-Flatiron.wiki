@@ -6,12 +6,63 @@ We are going to "cheat" a little bit.
 - Install virtualbox
 - Install ScotchBox
 
-## Setup MongoDB
+## SSH into Vagrant Box
 
-Ssh into vagrant
 ```
 vagrant ssh
 ```
+
+Once your in vagrant, we will setup a new project and install the mongodb driver.
+
+Create a new `mongoapp` directory (`/var/www/mongoapp`) this is where our project will live:
+```
+cd /var/www
+mkdir mongoapp
+cd mongoapp
+
+# quickly check we are in the right directory
+pwd
+# should return /var/www/mongoapp
+```
+
+Initialize a new npm project and add the `mongodb` dependency:
+```
+# Initialize a new project inside /var/www/mongoapp
+# step through all setps (no need to change the defaults)
+npm init
+
+# Edit package.json to add mongodb
+vim package.json
+```
+
+### package.json
+```javascript
+{
+  "name": "mongoapp",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "dependencies" : {
+    "mongodb": "~2.2"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC"
+}
+```
+
+Install all the npm modules:
+```
+npm install
+```
+
+If all goes well, you should be all set up.
+
+## Check 
+
+
 
 ### app.js
 
