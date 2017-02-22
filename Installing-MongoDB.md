@@ -139,11 +139,14 @@ Inserted 2 documents into the document collection
 
 Scotchbox comes preloaded with the mongo console installed. We can jump straight into it:
 
+#### Enter the mongo console:
 ```
 mongo
+```
+There may be a few warnings on start up - that is OK.
 
-// Inside MongoDB Shell (there may be a few warnings on start up - that is OK)
-
+#### Inside Mongo Console
+```
 // Show databases - we should see: (local, meetup, scotchbox)
 show dbs;
 
