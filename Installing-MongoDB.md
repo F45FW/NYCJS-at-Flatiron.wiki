@@ -6,32 +6,33 @@ We are going to "cheat" a little bit.
 - Install virtualbox
 - Install ScotchBox
 
-## SSH into Vagrant Box
+
+
+## Setup a New Node Project
+
+- SSH into vagrant
+- Create a new directory `/var/www/mongoapp`
+- Initialize a new npm project `npm init`
+- Add `mongodb` as a dependency in package.json
+- Install modules via `npm install`
 
 ```
 vagrant ssh
-```
 
-Once your in vagrant, we will setup a new project and install the mongodb driver.
-
-Create a new `mongoapp` directory (`/var/www/mongoapp`) this is where our project will live:
-```
+# Once inside vagrant:
 cd /var/www
 mkdir mongoapp
 cd mongoapp
 
-# quickly check we are in the right directory
+# quick check: are we in the right directory?
+# run `pwd` and make sure it returns /var/www/mongoapp
 pwd
-# should return /var/www/mongoapp
-```
 
-Initialize a new npm project and add the `mongodb` dependency:
-```
-# Initialize a new project inside /var/www/mongoapp
-# step through all setps (no need to change the defaults)
+# Initialize a new project
+# step through all steps (no need to change the defaults)
 npm init
 
-# Edit package.json to add mongodb
+# edit package.json and add the mongodb dependency:
 vim package.json
 ```
 
@@ -53,16 +54,20 @@ vim package.json
 }
 ```
 
-Install all the npm modules:
+Finally install all the npm modules
 ```
 npm install
 ```
 
-If all goes well, you should be all set up.
+## Create Simple App to Insert Documents
 
-## Check 
+We will create a simple app to insert a few mongo documents.
 
+Inside `/var/www/mongoapp` create a new file `app.js`:
 
+```
+vim app.js
+```
 
 ### app.js
 
@@ -115,3 +120,21 @@ var insertDocuments = function(db, collection, callback) {
   });
 }
 ```
+
+## Running our App
+
+```
+node app.js
+```
+
+If everything was installed successfully, we should see a simple response:
+```
+vagrant@scotchbox:/var/www/mongoapp$ node app.js
+
+Connected correctly to server
+Inserted 2 documents into the document collection
+```
+
+## View Mongo Documents via Console
+
+We successfully 
