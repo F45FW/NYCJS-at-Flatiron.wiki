@@ -13,7 +13,8 @@ We are going to "cheat" a little bit and use the ScotchBox. We should be fully u
 cd /var/www
 
 # clone repo into "mongoapp" directory
-mkdir mongoapp
+sudo mkdir mongoapp
+sudo chmod -R 777 mongoapp  # changing permissions so vagrant plays nicely (don't do this on production)
 git clone https://github.com/scotch-io/scotch-box.git mongoapp
 
 cd mongoapp
