@@ -123,7 +123,6 @@ var insertDocuments = function(db, collection, callback) {
 
 At this point, you can run `ls -la` to view all files in the directory. You should see something like:
 
-```
 #### Project Setup
 
 ```
