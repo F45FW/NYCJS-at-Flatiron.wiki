@@ -1,10 +1,14 @@
 ## Installing MongoDB
 
-We are going to "cheat" a little bit and use the ScotchBox. We should be fully up and running within 5 minutes.
+We are going to "cheat" a little bit and use the ScotchBox.
 
 - Install [vagrant](https://www.vagrantup.com/docs/installation/)
 - Install [virtualbox](https://www.virtualbox.org/wiki/Downloads)
 - Install [Scotch Box](https://box.scotch.io/)
+
+### Vagrant + Virtual + ScotchBox = Up and Running within 5 Min.
+
+
 
 ### Install Scotchbox
 
